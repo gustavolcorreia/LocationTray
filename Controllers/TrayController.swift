@@ -1,11 +1,16 @@
 import Cocoa
 
-/// Coordinates user interactions between `TrayView`, `AppSettings`, and `NetworkLocationManager`.
-final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate {
+/// Coordinates user interactions between `TrayView`, `SettingsWindowController`, and `NetworkLocationManager`.
+final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, SettingsWindowDelegate {
 
     private let settings: AppSettings
     private let locationManager: NetworkLocationManager
     private let trayView: TrayView
+    private lazy var settingsWindowController: SettingsWindowController = {
+        let controller = SettingsWindowController(settings: settings, locationManager: locationManager)
+        controller.settingsDelegate = self
+        return controller
+    }()
 
     override init() {
         self.settings = AppSettings()
@@ -27,7 +32,7 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate {
         if event.type == .leftMouseUp {
             let locations = locationManager.getAllLocations()
             let current = locationManager.getCurrentLocation()
-            trayView.showMainMenu(locations: locations, currentLocation: current, settings: settings)
+            trayView.showMainMenu(locations: locations, currentLocation: current)
         } else if event.type == .rightMouseUp {
             if let updatedLocation = locationManager.toggleFavoriteLocations() {
                 trayView.updateAppearance(for: updatedLocation)
@@ -48,29 +53,17 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate {
         refreshUI()
     }
 
-    func didToggleLaunchAtLogin() {
-        settings.isLaunchAtLoginEnabled.toggle()
-    }
-
-    func didSelectPrimaryToggle(_ locationName: String) {
-        settings.primaryToggleLocation = locationName
-    }
-
-    func didSelectSecondaryToggle(_ locationName: String) {
-        settings.secondaryToggleLocation = locationName
-    }
-
-    func didChangeLocationColor(_ locationName: String, colorHex: String) {
-        settings.updateStyle(for: locationName, colorHex: colorHex)
-        refreshUI()
-    }
-
-    func didChangeLocationIcon(_ locationName: String, symbolName: String) {
-        settings.updateStyle(for: locationName, symbolName: symbolName)
-        refreshUI()
+    func didSelectOpenSettings() {
+        settingsWindowController.showWindowAndFocus()
     }
 
     func didSelectQuit() {
         NSApp.terminate(nil)
+    }
+
+    // MARK: - SettingsWindowDelegate
+
+    func settingsDidUpdateAppearance() {
+        refreshUI()
     }
 }

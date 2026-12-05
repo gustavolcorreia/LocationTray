@@ -8,6 +8,7 @@ SOURCES = Models/NetworkLocation.swift \
           Models/AppSettings.swift \
           Services/NetworkLocationManager.swift \
           Views/TrayView.swift \
+          Views/SettingsWindowController.swift \
           Controllers/TrayController.swift \
           main.swift
 
