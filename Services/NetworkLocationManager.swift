@@ -38,15 +38,14 @@ final class NetworkLocationManager {
     }
 
     /// Toggles exclusively between the two configured favorite locations.
-    /// - Returns: The newly activated `NetworkLocation`, or `nil` if pair is not configured.
     @discardableResult
     func toggleFavoriteLocations() -> NetworkLocation? {
         let allLocations = getAllLocations()
         guard allLocations.count >= 2 else { return nil }
 
-        // Use configured pair, or fallback to the first two discovered locations
-        let primary = settings.primaryToggleLocation ?? allLocations[0].name
-        let secondary = settings.secondaryToggleLocation ?? allLocations[1].name
+        let pair = settings.quickToggleLocations
+        let primary = pair.indices.contains(0) ? pair[0] : allLocations[0].name
+        let secondary = pair.indices.contains(1) ? pair[1] : allLocations[1].name
 
         let current = getCurrentLocation().name
         let targetName = (current == primary) ? secondary : primary

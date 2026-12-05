@@ -7,21 +7,14 @@ final class AppSettings {
     private let defaults = UserDefaults.standard
 
     private enum Keys {
-        static let primaryToggleLocation = "primaryToggleLocation"
-        static let secondaryToggleLocation = "secondaryToggleLocation"
+        static let quickToggleLocations = "quickToggleLocations"
         static let locationStyles = "locationStyles"
     }
 
-    /// First location used in the right-click quick-toggle pair.
-    var primaryToggleLocation: String? {
-        get { defaults.string(forKey: Keys.primaryToggleLocation) }
-        set { defaults.set(newValue, forKey: Keys.primaryToggleLocation) }
-    }
-
-    /// Second location used in the right-click quick-toggle pair.
-    var secondaryToggleLocation: String? {
-        get { defaults.string(forKey: Keys.secondaryToggleLocation) }
-        set { defaults.set(newValue, forKey: Keys.secondaryToggleLocation) }
+    /// Ordered list of up to two location names used in right-click quick-toggle.
+    var quickToggleLocations: [String] {
+        get { defaults.stringArray(forKey: Keys.quickToggleLocations) ?? [] }
+        set { defaults.set(Array(newValue.prefix(2)), forKey: Keys.quickToggleLocations) }
     }
 
     /// Checks or updates whether the app launches automatically at login (macOS 13+).
@@ -42,6 +35,20 @@ final class AppSettings {
         }
     }
 
+    /// Toggles inclusion of a location in the 2-slot right-click quick-toggle list.
+    func toggleQuickSlot(for locationName: String) {
+        var current = quickToggleLocations
+        if let index = current.firstIndex(of: locationName) {
+            current.remove(at: index)
+        } else {
+            if current.count >= 2 {
+                current.removeFirst()
+            }
+            current.append(locationName)
+        }
+        quickToggleLocations = current
+    }
+
     /// Retrieves saved color and icon for a given location name, applying smart defaults if unset.
     func style(for locationName: String) -> (colorHex: String, symbolName: String) {
         let allStyles = defaults.dictionary(forKey: Keys.locationStyles) as? [String: [String: String]] ?? [:]
@@ -51,7 +58,6 @@ final class AppSettings {
             return (color, icon)
         }
 
-        // Smart default fallbacks based on common naming conventions
         if locationName.localizedCaseInsensitiveContains("DNS") {
             return (LocationColorOption.green.rawValue, LocationIconOption.shield.rawValue)
         } else if locationName.localizedCaseInsensitiveContains("Auto") || locationName.localizedCaseInsensitiveContains("DHCP") {
