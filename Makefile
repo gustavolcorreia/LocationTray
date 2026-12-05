@@ -5,6 +5,7 @@ MACOS_DIR = $(CONTENTS_DIR)/MacOS
 INSTALL_DIR = /Applications
 
 SOURCES = Models/NetworkLocation.swift \
+          Models/AppSettings.swift \
           Services/NetworkLocationManager.swift \
           Views/TrayView.swift \
           Controllers/TrayController.swift \
