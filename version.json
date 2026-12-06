@@ -1,6 +1,6 @@
 {
-  "version": "1.2.6",
-  "build": 9,
-  "releaseNotes": "Fixed string interpolation when displaying location short alias in Settings table.",
+  "version": "1.2.7",
+  "build": 10,
+  "releaseNotes": "Configured full GitHub raw manifest and release download URLs.",
   "downloadUrl": "https://github.com"
 }
