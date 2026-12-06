@@ -14,7 +14,7 @@ final class UpdateChecker {
     /// Endpoint pointing to the hosted `version.json` file.
     private let manifestURL: URL
 
-    init(manifestURLString: String = "https://githubusercontent.com") {
+    init(manifestURLString: String = "https://raw.githubusercontent.com/gustavolcorreia/LocationTray/main/version.json") {
         self.manifestURL = URL(string: manifestURLString)!
     }
 

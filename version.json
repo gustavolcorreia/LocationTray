@@ -1,6 +1,6 @@
 {
-  "version": "1.2.8",
-  "build": 11,
-  "releaseNotes": "Fixed remote manifest hostname in UpdateChecker and updated release script URL.",
-  "downloadUrl": "https://github.com"
+  "version": "1.2.9",
+  "build": 12,
+  "releaseNotes": "Configured complete GitHub raw manifest and release download URLs.",
+  "downloadUrl": "https://github.com/gustavolcorreia/LocationTray/releases/latest/download/LocationTray-v1.2.9.dmg"
 }

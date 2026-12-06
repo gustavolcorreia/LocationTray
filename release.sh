@@ -6,7 +6,7 @@ BUNDLE_DIR="${APP_NAME}.app"
 CONTENTS_DIR="${BUNDLE_DIR}/Contents"
 MACOS_DIR="${CONTENTS_DIR}/MacOS"
 STAGING_DIR="dmg_staging"
-REPO_URL="https://github.com"
+REPO_URL="https://github.com/gustavolcorreia/LocationTray"
 
 # Read version metadata directly from Info.plist (Single Source of Truth)
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)
