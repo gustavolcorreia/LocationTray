@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "build": 3,
-  "releaseNotes": "Added native update checker via URLSession and NSAlert.",
+  "version": "1.2.3",
+  "build": 6,
+  "releaseNotes": "Fixed menu bar status item visibility on macOS 27 and controller memory retention.",
   "downloadUrl": "https://github.com"
 }
