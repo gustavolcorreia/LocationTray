@@ -4,6 +4,7 @@ import Cocoa
 protocol TrayViewDelegate: AnyObject {
     func didSelectLocation(_ locationName: String)
     func didSelectOpenSettings()
+    func didSelectCheckForUpdates()
     func didSelectQuit()
 }
 
@@ -69,10 +70,16 @@ final class TrayView {
         settingsItem.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: "Settings")
         menu.addItem(settingsItem)
 
+        let updateItem = NSMenuItem(title: "Check for Updates...", action: #selector(handleCheckForUpdates), keyEquivalent: "u")
+        updateItem.target = self
+        updateItem.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: "Check for Updates")
+        menu.addItem(updateItem)
+
         menu.addItem(NSMenuItem.separator())
 
         let quitItem = NSMenuItem(title: "Quit LocationTray", action: #selector(handleQuit), keyEquivalent: "q")
         quitItem.target = self
+        quitItem.image = NSImage(systemSymbolName: "power", accessibilityDescription: "Quit")
         menu.addItem(quitItem)
 
         statusItem.menu = menu
@@ -87,6 +94,10 @@ final class TrayView {
 
     @objc private func handleOpenSettings() {
         delegate?.didSelectOpenSettings()
+    }
+
+    @objc private func handleCheckForUpdates() {
+        delegate?.didSelectCheckForUpdates()
     }
 
     @objc private func handleQuit() {

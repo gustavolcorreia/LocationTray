@@ -1,10 +1,11 @@
 import Cocoa
 
-/// Coordinates user interactions between `TrayView`, `SettingsWindowController`, and `NetworkLocationManager`.
+/// Coordinates user interactions between `TrayView`, `SettingsWindowController`, `UpdateChecker`, and `NetworkLocationManager`.
 final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, SettingsWindowDelegate {
 
     private let settings: AppSettings
     private let locationManager: NetworkLocationManager
+    private let updateChecker: UpdateChecker
     private let trayView: TrayView
     private lazy var settingsWindowController: SettingsWindowController = {
         let controller = SettingsWindowController(settings: settings, locationManager: locationManager)
@@ -15,6 +16,7 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, S
     override init() {
         self.settings = AppSettings()
         self.locationManager = NetworkLocationManager(settings: settings)
+        self.updateChecker = UpdateChecker()
         self.trayView = TrayView()
         super.init()
         self.trayView.delegate = self
@@ -28,6 +30,9 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, S
         trayView.configureButton(target: self, action: #selector(handleTrayClick(_:)))
         locationManager.startMonitoringExternalChanges()
         refreshUI()
+
+        // Silent background check on startup
+        updateChecker.checkForUpdates(userInitiated: false)
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -70,6 +75,10 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, S
 
     func didSelectOpenSettings() {
         settingsWindowController.showWindowAndFocus()
+    }
+
+    func didSelectCheckForUpdates() {
+        updateChecker.checkForUpdates(userInitiated: true)
     }
 
     func didSelectQuit() {

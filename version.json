@@ -1,0 +1,6 @@
+{
+  "version": "1.2.0",
+  "build": 3,
+  "releaseNotes": "Added native update checker via URLSession and NSAlert.",
+  "downloadUrl": "https://github.com"
+}

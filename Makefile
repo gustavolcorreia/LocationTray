@@ -7,6 +7,7 @@ INSTALL_DIR = /Applications
 SOURCES = Models/NetworkLocation.swift \
           Models/AppSettings.swift \
           Services/NetworkLocationManager.swift \
+          Services/UpdateChecker.swift \
           Views/TrayView.swift \
           Views/SettingsWindowController.swift \
           Controllers/TrayController.swift \
@@ -31,4 +32,4 @@ install: all
 	@open $(INSTALL_DIR)/$(BUNDLE_DIR)
 
 clean:
-	rm -rf $(BUNDLE_DIR)
+	rm -rf $(BUNDLE_DIR) *.dmg
