@@ -1,6 +1,6 @@
 {
-  "version": "1.2.5",
-  "build": 8,
-  "releaseNotes": "Fixed Apple DTD declaration in Info.plist and LaunchServices registration.",
+  "version": "1.2.6",
+  "build": 9,
+  "releaseNotes": "Fixed string interpolation when displaying location short alias in Settings table.",
   "downloadUrl": "https://github.com"
 }

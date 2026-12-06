@@ -257,7 +257,7 @@ final class SettingsWindowController: NSWindowController, NSTableViewDataSource,
             }
             return imageView
         } else if identifier.rawValue == "NameColumn" {
-            let display = location.alias.isEmpty ? location.name : "(location.name) ((location.alias))"
+            let display = location.alias.isEmpty ? location.name : "\(location.name) (\(location.alias))"
             let textField = NSTextField(labelWithString: display)
             textField.font = NSFont.systemFont(ofSize: 13)
             textField.textColor = location.indicatorColor
