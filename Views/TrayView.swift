@@ -16,6 +16,11 @@ final class TrayView {
 
     init() {
         self.statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        self.statusItem.isVisible = true
+        if let button = self.statusItem.button {
+            button.imagePosition = .imageLeading
+            button.title = " Net"
+        }
     }
 
     /// Configures mouse event listeners on the status bar button.
@@ -30,16 +35,21 @@ final class TrayView {
     func updateAppearance(for location: NetworkLocation) {
         guard let button = statusItem.button else { return }
 
-        if let image = NSImage(systemSymbolName: location.symbolName, accessibilityDescription: location.name) {
-            let config = NSImage.SymbolConfiguration(paletteColors: [location.indicatorColor])
+        let symbolName = location.symbolName.isEmpty ? "network" : location.symbolName
+        if let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: location.name) {
+            let config = NSImage.SymbolConfiguration(pointSize: 13, weight: .semibold)
+                .applying(NSImage.SymbolConfiguration(paletteColors: [location.indicatorColor]))
             button.image = image.withSymbolConfiguration(config)
         }
 
+        let displayTitle = location.menuBarTitle.isEmpty ? "Location" : location.menuBarTitle
         let attributes: [NSAttributedString.Key: Any] = [
             .foregroundColor: location.indicatorColor,
             .font: NSFont.systemFont(ofSize: 12, weight: .semibold)
         ]
-        button.attributedTitle = NSAttributedString(string: " \(location.menuBarTitle)", attributes: attributes)
+        button.title = " \(displayTitle)"
+        button.attributedTitle = NSAttributedString(string: " \(displayTitle)", attributes: attributes)
+        statusItem.isVisible = true
     }
 
     /// Builds and displays the main menu on left-click with full location names.
