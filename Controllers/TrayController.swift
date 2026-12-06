@@ -18,11 +18,20 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, S
         self.trayView = TrayView()
         super.init()
         self.trayView.delegate = self
+
+        self.locationManager.onExternalLocationChange = { [weak self] in
+            self?.refreshUI()
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         trayView.configureButton(target: self, action: #selector(handleTrayClick(_:)))
+        locationManager.startMonitoringExternalChanges()
         refreshUI()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        locationManager.stopMonitoringExternalChanges()
     }
 
     /// Handles left-click (opens full menu) and right-click (executes favorite pair toggle).
@@ -30,14 +39,20 @@ final class TrayController: NSObject, NSApplicationDelegate, TrayViewDelegate, S
         guard let event = NSApp.currentEvent else { return }
 
         if event.type == .leftMouseUp {
-            let locations = locationManager.getAllLocations()
-            let current = locationManager.getCurrentLocation()
-            trayView.showMainMenu(locations: locations, currentLocation: current)
+            openFullMenu()
         } else if event.type == .rightMouseUp {
             if let updatedLocation = locationManager.toggleFavoriteLocations() {
                 trayView.updateAppearance(for: updatedLocation)
+            } else {
+                openFullMenu()
             }
         }
+    }
+
+    private func openFullMenu() {
+        let locations = locationManager.getAllLocations()
+        let current = locationManager.getCurrentLocation()
+        trayView.showMainMenu(locations: locations, currentLocation: current)
     }
 
     /// Synchronizes the tray icon and title with the current macOS system state.
