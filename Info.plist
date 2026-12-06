@@ -8,10 +8,10 @@
     <string>com.local.locationtray</string>
     <key>CFBundleName</key>
     <string>LocationTray</string>
-    <key>CFBundleVersion</key>
-    <string>1.0</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
+    <string>1.1.0</string>
+    <key>CFBundleVersion</key>
+    <string>2</string>
     <key>LSUIElement</key>
     <true/>
 </dict>
