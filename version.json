@@ -1,6 +1,6 @@
 {
-  "version": "1.2.9",
-  "build": 12,
-  "releaseNotes": "Configured complete GitHub raw manifest and release download URLs.",
-  "downloadUrl": "https://github.com/gustavolcorreia/LocationTray/releases/latest/download/LocationTray-v1.2.9.dmg"
+  "version": "1.3.0",
+  "build": 13,
+  "releaseNotes": "Added custom .icns app icon, configurable global quick-toggle hotkeys, and native About window.",
+  "downloadUrl": "https://github.com/gustavolcorreia/LocationTray/releases/latest/download/LocationTray-v1.3.0.dmg"
 }
