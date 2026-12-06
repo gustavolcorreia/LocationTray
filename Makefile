@@ -3,6 +3,7 @@ BUNDLE_DIR = $(APP_NAME).app
 CONTENTS_DIR = $(BUNDLE_DIR)/Contents
 MACOS_DIR = $(CONTENTS_DIR)/MacOS
 INSTALL_DIR = /Applications
+LSREGISTER = /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 SOURCES = Models/NetworkLocation.swift \
           Models/AppSettings.swift \
@@ -13,7 +14,7 @@ SOURCES = Models/NetworkLocation.swift \
           Controllers/TrayController.swift \
           main.swift
 
-.PHONY: all build sign install clean
+.PHONY: all build sign install release clean
 
 all: build sign
 
@@ -29,7 +30,11 @@ install: all
 	@pkill -x $(APP_NAME) || true
 	@rm -rf $(INSTALL_DIR)/$(BUNDLE_DIR)
 	@cp -R $(BUNDLE_DIR) $(INSTALL_DIR)/
+	@$(LSREGISTER) -f $(INSTALL_DIR)/$(BUNDLE_DIR)
 	@open $(INSTALL_DIR)/$(BUNDLE_DIR)
 
+release:
+	./release.sh
+
 clean:
-	rm -rf $(BUNDLE_DIR) *.dmg
+	rm -rf $(BUNDLE_DIR) *.dmg dmg_staging
