@@ -25,7 +25,7 @@ final class TrayView {
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
     }
 
-    /// Updates the status bar icon, color, and title based on the active location.
+    /// Updates the status bar icon, color, and short/truncated title based on the active location.
     func updateAppearance(for location: NetworkLocation) {
         guard let button = statusItem.button else { return }
 
@@ -38,10 +38,10 @@ final class TrayView {
             .foregroundColor: location.indicatorColor,
             .font: NSFont.systemFont(ofSize: 12, weight: .semibold)
         ]
-        button.attributedTitle = NSAttributedString(string: " \(location.name)", attributes: attributes)
+        button.attributedTitle = NSAttributedString(string: " \(location.menuBarTitle)", attributes: attributes)
     }
 
-    /// Builds and displays the main menu on left-click.
+    /// Builds and displays the main menu on left-click with full location names.
     func showMainMenu(locations: [NetworkLocation], currentLocation: NetworkLocation) {
         let menu = NSMenu()
 
