@@ -49,32 +49,40 @@ final class AppSettings {
         quickToggleLocations = current
     }
 
-    /// Retrieves saved color and icon for a given location name, applying smart defaults if unset.
-    func style(for locationName: String) -> (colorHex: String, symbolName: String) {
+    /// Retrieves saved alias, color, and icon for a given location name, applying smart defaults if unset.
+    func style(for locationName: String) -> (alias: String, colorHex: String, symbolName: String) {
         let allStyles = defaults.dictionary(forKey: Keys.locationStyles) as? [String: [String: String]] ?? [:]
-        if let saved = allStyles[locationName],
-           let color = saved["color"],
-           let icon = saved["icon"] {
-            return (color, icon)
+        if let saved = allStyles[locationName] {
+            let alias = saved["alias"] ?? ""
+            let color = saved["color"] ?? defaultStyle(for: locationName).colorHex
+            let icon = saved["icon"] ?? defaultStyle(for: locationName).symbolName
+            return (alias, color, icon)
         }
 
+        let fallback = defaultStyle(for: locationName)
+        return ("", fallback.colorHex, fallback.symbolName)
+    }
+
+    /// Persists custom alias, color hex, and SF Symbol name for a specific location.
+    func updateStyle(for locationName: String, alias: String? = nil, colorHex: String? = nil, symbolName: String? = nil) {
+        var allStyles = defaults.dictionary(forKey: Keys.locationStyles) as? [String: [String: String]] ?? [:]
+        let current = style(for: locationName)
+
+        allStyles[locationName] = [
+            "alias": alias ?? current.alias,
+            "color": colorHex ?? current.colorHex,
+            "icon": symbolName ?? current.symbolName
+        ]
+        defaults.set(allStyles, forKey: Keys.locationStyles)
+    }
+
+    /// Provides smart default visual styles based on location naming patterns.
+    private func defaultStyle(for locationName: String) -> (colorHex: String, symbolName: String) {
         if locationName.localizedCaseInsensitiveContains("DNS") {
             return (LocationColorOption.green.rawValue, LocationIconOption.shield.rawValue)
         } else if locationName.localizedCaseInsensitiveContains("Auto") || locationName.localizedCaseInsensitiveContains("DHCP") {
             return (LocationColorOption.orange.rawValue, LocationIconOption.globe.rawValue)
         }
         return (LocationColorOption.blue.rawValue, LocationIconOption.network.rawValue)
-    }
-
-    /// Persists custom color hex and SF Symbol name for a specific location.
-    func updateStyle(for locationName: String, colorHex: String? = nil, symbolName: String? = nil) {
-        var allStyles = defaults.dictionary(forKey: Keys.locationStyles) as? [String: [String: String]] ?? [:]
-        let current = style(for: locationName)
-
-        allStyles[locationName] = [
-            "color": colorHex ?? current.colorHex,
-            "icon": symbolName ?? current.symbolName
-        ]
-        defaults.set(allStyles, forKey: Keys.locationStyles)
     }
 }

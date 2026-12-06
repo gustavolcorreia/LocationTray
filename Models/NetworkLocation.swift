@@ -3,12 +3,26 @@ import Cocoa
 /// Represents a dynamically discovered macOS network location and its visual metadata.
 struct NetworkLocation: Equatable, Hashable {
     let name: String
+    var alias: String
     var colorHex: String
     var symbolName: String
 
     /// Converts the stored hex color string into an `NSColor`.
     var indicatorColor: NSColor {
         return NSColor(hex: colorHex) ?? .systemBlue
+    }
+
+    /// Title rendered in the menu bar: uses custom alias if set, or truncates full name at 22 chars.
+    var menuBarTitle: String {
+        let trimmedAlias = alias.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedAlias.isEmpty {
+            return trimmedAlias
+        }
+        if name.count > 22 {
+            let index = name.index(name.startIndex, offsetBy: 22)
+            return "\(name[..<index])..."
+        }
+        return name
     }
 }
 
